@@ -1,0 +1,83 @@
+package Assignment;
+import java.net.MalformedURLException;
+import java.net.URL;
+import java.time.Duration;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.Assert;
+
+import io.appium.java_client.AppiumBy;
+import io.appium.java_client.android.AndroidDriver;
+import io.appium.java_client.android.options.UiAutomator2Options;
+
+public class ContextSwitch {
+
+	public static void main(String[] args) throws MalformedURLException, InterruptedException {
+
+		UiAutomator2Options options = new UiAutomator2Options();
+
+		options.setCapability("appium:automationName", "UiAutomator2");
+		options.setCapability("appium:platformVersion", "13");
+		options.setCapability("platformName", "Android");
+		options.setCapability("appium:appPackage", "com.swaglabsmobileapp");
+		options.setCapability("appium:appActivity", "com.swaglabsmobileapp.MainActivity");
+		URL remoteUrl = new URL("http://127.0.0.1:4723");
+		AndroidDriver driver = new AndroidDriver(remoteUrl, options);
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
+
+		driver.findElement(AppiumBy.accessibilityId("test-Username")).sendKeys("standard_user");
+		driver.findElement(AppiumBy.accessibilityId("test-Password")).sendKeys("secret_sauce");
+		driver.findElement(AppiumBy.accessibilityId("test-LOGIN")).click();
+
+		By home = By.xpath("//android.view.ViewGroup[@content-desc=\"test-Menu\"]/android.view.ViewGroup/android.widget.ImageView");
+		new WebDriverWait(driver, Duration.ofSeconds(10))
+		.until(ExpectedConditions.elementToBeClickable(home));
+		driver.findElement(home).click();
+
+		driver.findElement(By.xpath("//android.view.ViewGroup[@content-desc=\"test-WEBVIEW\"]/android.widget.TextView")).click();
+		WebElement webviewpage = driver.findElement(By.xpath("/hierarchy/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.view.ViewGroup/android.view.ViewGroup/android.view.ViewGroup/android.view.ViewGroup/android.view.ViewGroup/android.view.ViewGroup/android.view.ViewGroup/android.view.ViewGroup/android.view.ViewGroup[2]/android.widget.TextView"));
+		boolean r1 = webviewpage.isDisplayed();
+		System.out.println("Web View page is displayed"+" - "+r1);
+		Assert.assertEquals(r1, true);
+		driver.findElement(AppiumBy.accessibilityId("test-enter a https url here...")).sendKeys("www.google.com");
+		driver.findElement(AppiumBy.accessibilityId("test-GO TO SITE")).click();
+
+		By googlepage = By.className("android.widget.EditText");
+
+		new WebDriverWait(driver, Duration.ofSeconds(10))
+		.until(ExpectedConditions.visibilityOfElementLocated(googlepage));
+
+		driver.findElement(googlepage).sendKeys("facebook");
+		Thread.sleep(3000);
+
+		// driver.findElement(By.className("android.widget.EditText")).sendKeys("www.facebook.com");
+		Actions act = new Actions(driver);
+
+		act.sendKeys(Keys.ARROW_DOWN).sendKeys(Keys.ENTER);
+
+
+		driver.findElement(home).click();
+		driver.findElement(By.xpath("//android.view.ViewGroup[@content-desc=\"test-ALL ITEMS\"]/android.widget.TextView")).click();
+
+		WebElement productpage = driver.findElement(By.xpath("//android.view.ViewGroup[@content-desc=\"test-Cart drop zone\"]/android.view.ViewGroup/android.widget.TextView"));
+		boolean r2=productpage.isDisplayed();
+		System.out.println("Products page displayed"+" - "+r2 );
+		Assert.assertEquals(r2, true);      
+		System.out.println("Swithcing between WebView and AllItems is successful.....");
+
+		driver.findElement(home).click();
+		driver.findElement(By.xpath("(//android.widget.TextView[@content-desc=\"test-Price\"])[1]")).click();
+
+		boolean status = driver.findElement(AppiumBy.accessibilityId("test-biometry")).isDisplayed();
+		Assert.assertEquals(status, true);
+		System.out.println("SwagsLabs LogOut Success");
+
+
+	}
+
+}

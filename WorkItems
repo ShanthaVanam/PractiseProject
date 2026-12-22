@@ -1,0 +1,19 @@
+public class DragNDrop {
+
+	static AppiumDriver driver;
+	public static void main(String[] args) throws InterruptedException, MalformedURLException {
+
+
+		UiAutomator2Options options = new UiAutomator2Options();
+		options.setAutomationName("UiAutomator2")
+		.setPlatformVersion("13")
+		.setPlatformName("Android")
+		.setAppPackage("com.swaglabsmobileapp")
+		.setAppActivity("com.swaglabsmobileapp.MainActivity");
+		driver = new AndroidDriver(new URL("http://127.0.0.1:4723"), options);
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(4));
+        driver;
+        a;
+		b;
+		c;
+    }
